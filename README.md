@@ -10,6 +10,62 @@ Contributors of accepted pull requests will receive a 2 month free Prime subscri
 
 Lean Engine is an open source fully-managed C# algorithmic trading engine built for desktop and cloud usage. It was designed in Mono and operates on Windows, Linux, and Mac platforms. For more information about the LEAN Algorithmic Trading engine, see the [Lean Engine Repository][6].
 
+## SPY MACD Intraday Strategy ##
+
+This repository includes a complete example implementation of an intraday SPY MACD trading strategy with VWAP filtering and risk management.
+
+### Quick Start
+
+1. **Main Algorithm**: `algos/spy_macd_intraday.py`
+   - Production-ready QCAlgorithm implementation
+   - 5-minute bar resolution with MACD (6,13,4) and VWAP indicators
+   - Intraday trading windows: 9:35-11:30 AM & 1:30-3:30 PM ET
+   - Risk management: 0.1% per trade, 1% daily loss limit
+
+2. **VWAP Module**: `modules/vwap.py`
+   - Custom intraday VWAP implementation
+   - Includes VWAP bands with standard deviation
+   - Daily reset functionality for intraday calculations
+
+3. **Tests**: `tests/test_vwap.py`
+   - Comprehensive pytest test suite for VWAP calculations
+   - Validates accuracy and edge cases
+
+### Usage
+
+**Local Backtesting with LEAN CLI:**
+```bash
+lean backtest "SPY-MACD" --algorithm-file algos/spy_macd_intraday.py
+```
+
+**Running Tests:**
+```bash
+pytest tests/test_vwap.py -v
+```
+
+**Algorithm Parameters:**
+- `fast_period`: MACD fast EMA (default: 6)
+- `slow_period`: MACD slow EMA (default: 13) 
+- `signal_period`: MACD signal EMA (default: 4)
+- `risk_per_trade`: Risk per trade (default: 0.1%)
+- `max_daily_loss`: Daily loss limit (default: 1%)
+
+### Strategy Details
+
+**Entry Conditions:**
+- Long: MACD crosses above signal below zero AND price > VWAP
+- Short: MACD crosses below signal above zero AND price < VWAP
+
+**Exit Conditions:**
+- Stop loss: 1x ATR from entry
+- Take profit: 2x ATR from entry
+- Opposite signal trigger
+- 10 minutes before market close
+
+**Risk Management:**
+- Position sizing based on ATR stop distance
+- Maximum 1% daily portfolio loss
+- Trading pause after 3 consecutive losses
 
 ## New Documentation Requests and Edits ##
 
