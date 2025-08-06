@@ -714,6 +714,12 @@ $strategyMap = [
      ],
      'description' => "Forecasts the next day's return of technology stocks by fitting a gaussian naive bayes model to the historical returns of the technology sector constituents.",
      'tags'=>'Equities, Machine Learning, Naive Bayes, Gaussian'
+  ],
+  [
+     'name' => 'SPY Intraday Mean Reversion Day Trading',
+     'link' => 'strategy-library/spy-intraday-mean-reversion-day-trading',
+     'description' => 'A comprehensive day trading strategy for SPY that combines momentum and mean reversion techniques using RSI, Bollinger Bands, and volume analysis for intraday positions with strict risk management.',
+     'tags'=>'Day Trading, Intraday, Mean Reversion, Momentum, Technical Indicators, Risk Management, SPY, ETFs'
   ]
 ];
 
